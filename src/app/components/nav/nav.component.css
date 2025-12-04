@@ -1,0 +1,15 @@
+/* src/app/components/nav/nav.component.css */
+
+.toolbar {
+    padding-left: 10px;
+}
+
+.example-spacer {
+    /* Essa propriedade empurra os itens para as pontas */
+    flex: 1 1 auto;
+}
+
+.sidenav-container {
+    /* Garante que o container ocupe toda a altura da tela */
+    height: 100vh;
+}

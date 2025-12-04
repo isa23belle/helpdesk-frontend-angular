@@ -1,0 +1,24 @@
+<!-- app.component.html -->
+<mat-toolbar color="primary">
+    <!-- Botão de Menu para alternar a sidebar em telas menores -->
+    <button mat-icon-button (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+    </button>
+    <span>Help Desk</span>
+</mat-toolbar>
+
+<!-- Container Principal: Sidebar + Conteúdo -->
+<mat-sidenav-container class="sidenav-container">
+    
+    <!-- Barra Lateral (Sidenav) -->
+    <mat-sidenav #drawer mode="side" opened class="sidenav">
+        <!-- O componente de navegação que acabamos de criar -->
+        <app-nav></app-nav>
+    </mat-sidenav>
+    
+    <!-- Conteúdo Principal -->
+    <mat-sidenav-content class="content">
+        <!-- Este é o ponto onde o componente da rota ativa (Home, Técnicos, etc.) é carregado -->
+        <router-outlet></router-outlet>
+    </mat-sidenav-content>
+</mat-sidenav-container>

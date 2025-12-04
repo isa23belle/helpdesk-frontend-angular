@@ -1,0 +1,31 @@
+<mat-nav-list class="nav-list">
+
+    <!-- Seu Nome (Requisito para o Print) -->
+    <p class="name-info">Desenvolvido por: [Seu Nome]</p>
+    <mat-divider></mat-divider>
+
+    <!-- Home -->
+    <a mat-list-item routerLink="home" class="nav-item">
+        <mat-icon>home</mat-icon> 
+        <span class="nav-label">Home</span>
+    </a>
+
+    <!-- Técnicos -->
+    <a mat-list-item routerLink="tecnicos" class="nav-item">
+        <mat-icon>person</mat-icon> 
+        <span class="nav-label">Técnicos</span>
+    </a>
+
+    <!-- Clientes -->
+    <a mat-list-item routerLink="clientes" class="nav-item">
+        <mat-icon>group</mat-icon> 
+        <span class="nav-label">Clientes</span>
+    </a>
+    
+    <!-- Link Logout (Será ligado à função de logout do AuthService) -->
+    <a mat-list-item (click)="logout()" class="nav-item logout-item">
+        <mat-icon>exit_to_app</mat-icon> 
+        <span class="nav-label">Logout</span>
+    </a>
+
+</mat-nav-list>

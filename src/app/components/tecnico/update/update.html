@@ -1,0 +1,69 @@
+<div class="container">
+    <mat-card class="card">
+        <mat-card-header>
+            <mat-card-title>Atualizar Técnico</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+            <!-- Formulário Reativo (Baseado no create) -->
+            <form class="form">
+                
+                <!-- ID -->
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>ID</mat-label>
+                    <input [(ngModel)]="tecnico.id" name="id" matInput disabled>
+                </mat-form-field>
+
+                <!-- Nome -->
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Nome</mat-label>
+                    <input [(ngModel)]="tecnico.nome" [formControl]="nome" name="nome" matInput placeholder="Ex: João da Silva" required>
+                    <mat-icon matSuffix>person</mat-icon>
+                    <mat-error *ngIf="nome.invalid">Campo obrigatório</mat-error>
+                </mat-form-field>
+                
+                <!-- CPF -->
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>CPF</mat-label>
+                    <input [(ngModel)]="tecnico.cpf" [formControl]="cpf" name="cpf" matInput placeholder="Ex: 000.000.000-00" required>
+                    <mat-icon matSuffix>badge</mat-icon>
+                    <mat-error *ngIf="cpf.invalid">Campo obrigatório</mat-error>
+                </mat-form-field>
+                
+                <!-- Email -->
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Email</mat-label>
+                    <input [(ngModel)]="tecnico.email" [formControl]="email" name="email" matInput placeholder="Ex: tecnico@email.com" required>
+                    <mat-icon matSuffix>email</mat-icon>
+                    <mat-error *ngIf="email.invalid">Email inválido ou obrigatório</mat-error>
+                </mat-form-field>
+
+                <!-- Senha -->
+                <mat-form-field class="full-width" appearance="outline">
+                    <mat-label>Nova Senha</mat-label>
+                    <input [(ngModel)]="tecnico.senha" [formControl]="senha" name="senha" matInput type="password" placeholder="Preencha apenas para mudar a senha">
+                    <mat-icon matSuffix>lock</mat-icon>
+                    <!-- Nota: O validador de 'required' só se aplica se o campo for preenchido -->
+                </mat-form-field>
+                
+                <!-- Perfis (Role) - Uso de MatCheckbox -->
+                <div class="perfil-section">
+                    <!-- NOTA: Em uma edição, você precisa garantir que o perfil seja adicionado ou removido -->
+                    <mat-checkbox [checked]="tecnico.perfis.includes('CLIENTE')" (click)="tecnico.perfis.push('CLIENTE')" color="primary">CLIENTE</mat-checkbox>
+                    <mat-checkbox [checked]="tecnico.perfis.includes('TECNICO')" (click)="tecnico.perfis.push('TECNICO')" color="primary">TÉCNICO</mat-checkbox>
+                </div>
+
+            </form>
+        </mat-card-content>
+        
+        <!-- Botões de Ação -->
+        <mat-card-actions>
+            <button (click)="update()" [disabled]="!validaCampos()" mat-raised-button color="primary">
+                <mat-icon>edit</mat-icon> Atualizar
+            </button>
+            <button mat-raised-button color="warn" routerLink="/tecnicos">
+                <mat-icon>cancel</mat-icon> Cancelar
+            </button>
+        </mat-card-actions>
+    </mat-card>
+</div>
